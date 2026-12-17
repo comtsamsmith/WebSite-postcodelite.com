@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, join } from 'node:path';
 
 const origin = 'http://www.postcodelite.com/';
-const output = join(process.cwd(), 'public');
+const output = join(process.cwd(), 'mirror');
 const pages = [
   'default.htm', 'DesktopSoftware.htm', 'SDK.htm', 'WebIntegration.htm',
   'Purchase.htm', 'Prices.htm', 'Terms.htm', 'FAQ.htm', 'contact.htm',
