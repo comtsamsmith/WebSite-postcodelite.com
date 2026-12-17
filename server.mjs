@@ -18,7 +18,17 @@ const types = {
 };
 
 createServer((request, response) => {
-  const pathname = decodeURIComponent(new URL(request.url || '/', 'http://localhost').pathname);
+  if ((request.headers.host || '').toLowerCase().split(':')[0].endsWith('.hostingersite.com')) {
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow')
+  }
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(request.url || '/', 'http://localhost').pathname);
+    if (pathname.includes('\0')) throw new Error('Invalid path');
+  } catch {
+    response.writeHead(400).end('Invalid URL');
+    return;
+  }
   const relative = normalize(pathname).replace(/^([/\\])+/, '');
   let file = resolve(root, relative || 'index.html');
 
