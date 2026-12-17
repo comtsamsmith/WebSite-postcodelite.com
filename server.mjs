@@ -6,6 +6,7 @@ const root = resolve(process.cwd(), 'dist');
 const port = Number(process.env.PORT || process.env.SERVER_PORT || 8080);
 const types = {
   '.css': 'text/css; charset=utf-8',
+  '.exe': 'application/octet-stream',
   '.gif': 'image/gif',
   '.htm': 'text/html; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
@@ -42,6 +43,10 @@ createServer((request, response) => {
     return;
   }
 
+  if (/\.(exe|zip)$/i.test(file)) {
+    response.setHeader('Content-Disposition', 'attachment');
+    response.setHeader('X-Content-Type-Options', 'nosniff');
+  }
   response.writeHead(200, {
     'Content-Type': types[extname(file).toLowerCase()] || 'application/octet-stream',
     'Cache-Control': extname(file).match(/\.(?:htm|html)$/i) ? 'no-cache' : 'public, max-age=86400'
