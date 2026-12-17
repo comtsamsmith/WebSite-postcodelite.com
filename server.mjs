@@ -30,6 +30,11 @@ createServer((request, response) => {
     response.writeHead(400).end('Invalid URL');
     return;
   }
+  // Direct old bookmarks to the current support service instead of the retired client.
+  if (pathname.toLowerCase() === '/downloads/simply-support.exe') {
+    response.writeHead(302, { Location: 'https://pleasehelpus.co.uk/', 'Cache-Control': 'no-store' }).end();
+    return;
+  }
   const relative = normalize(pathname).replace(/^([/\\])+/, '');
   let file = resolve(root, relative || 'index.html');
 
