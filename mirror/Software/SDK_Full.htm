@@ -141,8 +141,7 @@ function FP_getObjectByID(id,o) {//v1.0
 			<p>Getting the address at premises level is a two stage process.&nbsp; 
 			First we get the list of addresses at a postcode, to display to the 
 			user.&nbsp; When the user selects the address, we can then retrieve 
-			the full address data from the Postcode Lite server or local data 
-			file.</p>
+		the full address from the Postcode Lite server.</p>
 			<h2>Stage 1 : Get the address lines to display</h2>
 			<h3>Function : GetStreetAddress(Postcode as string, DataKey as 
 			string, Location as string, Parms as string) as string</h3>
@@ -174,11 +173,7 @@ function FP_getObjectByID(id,o) {//v1.0
 				<tr>
 					<td class="ms-simple2-left" valign="top">Location</td>
 					<td class="ms-simple2-even">
-					<strong>For Local Data</strong>, specify the location of the 
-					data files.<br />
-					For example &quot;C:\MyApp&quot;.&nbsp; The correct license 
-					is assigned as part of the unlock process when using local 
-					data.</td>
+		Pass an empty string (&quot;&quot;) for online lookups.</td>
 				</tr>
 				<tr>
 					<td class="ms-simple2-left" valign="top">Parms</td>
