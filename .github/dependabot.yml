@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    target-branch: "codex/hostinger-staging"
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/London
+      time: "08:00"
+    groups:
+      routine-updates:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
